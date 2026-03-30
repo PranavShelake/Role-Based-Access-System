@@ -1,6 +1,3 @@
-from django.db import models
-
-# Create your models here.
 # permissions/models.py
 
 from django.db import models
