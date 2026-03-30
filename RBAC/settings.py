@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     
     'rest_framework',
     'rest_framework_simplejwt',
+    'drf_spectacular', 
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -65,6 +66,7 @@ REST_FRAMEWORK = {
     'DEFAULT_RENDERER_CLASSES': (
         'rest_framework.renderers.JSONRenderer',
     ),
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
 }
 
 # SimpleJWT config
@@ -75,6 +77,59 @@ SIMPLE_JWT = {
     'REFRESH_TOKEN_LIFETIME': timedelta(days=7),
     'ROTATE_REFRESH_TOKENS': True,
     'AUTH_HEADER_TYPES': ('Bearer',),
+}
+
+
+# ── Swagger / OpenAPI Metadata ────────────────────────────────────
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'RBAC System API',
+    'DESCRIPTION': '''
+## Role-Based Access Control (RBAC) API
+
+A production-ready API for managing:
+- 👤 **Users** — Registration, profiles, role assignment
+- 🎭 **Roles** — Create roles, assign/remove permissions
+- 🔑 **Permissions** — Full CRUD for atomic permissions
+- ✅ **Access Check** — Verify if a user has a specific permission
+
+### Authentication
+This API uses **JWT Bearer Token** authentication.
+1. Call `/api/auth/login/` with your credentials
+2. Copy the `access` token from the response
+3. Click **Authorize** above and enter: `Bearer <your_token>`
+    ''',
+    'VERSION': '1.0.0',
+    'SERVE_INCLUDE_SCHEMA': False,
+
+    # Group endpoints by app/tag
+    'SCHEMA_PATH_PREFIX': '/api/',
+
+    # JWT button in Swagger UI
+    'SECURITY': [{'BearerAuth': []}],
+    'COMPONENTS': {
+        'securitySchemes': {
+            'BearerAuth': {
+                'type': 'http',
+                'scheme': 'bearer',
+                'bearerFormat': 'JWT',
+            }
+        }
+    },
+
+    # UI enhancements
+    'SWAGGER_UI_SETTINGS': {
+        'deepLinking': True,
+        'persistAuthorization': True,   # ← Keeps token after page refresh
+        'displayOperationId': False,
+        'defaultModelsExpandDepth': 2,
+        'defaultModelExpandDepth': 2,
+        'docExpansion': 'list',         # 'list' | 'full' | 'none'
+        'filter': True,                 # Search bar in Swagger UI
+        'tryItOutEnabled': True,        # Enable "Try it out" by default
+    },
+
+    'ENUM_GENERATE_CHOICE_DESCRIPTION': False,
+    'SORT_OPERATIONS': False,
 }
 
 MIDDLEWARE = [
