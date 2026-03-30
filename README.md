@@ -167,8 +167,8 @@ cd rbac-project
 
 ```bash
 python -m venv venv
-source venv/bin/activate   # Linux / Mac
-venv\Scripts\activate      # Windows
+source venv/bin/activate   
+venv\Scripts\activate      
 ```
 
 ### 3. Install Dependencies
@@ -261,6 +261,3 @@ Developed as part of backend system design practice using Django & DRF.
 
 ---
 
-## ⭐ If you found this useful
-
-Give this repo a ⭐ on GitHub!
